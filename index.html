@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My To Do</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div>
+        <h1>My To Do</h1>
+        <p>今日やることを、ひとつずつ。</p>
+      </div>
+      <div class="header-icon">✦</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="panel">
+      <h2>📝 ToDoを追加</h2>
+      <div class="todo-form">
+        <input id="todoInput" placeholder="やることを入力">
+        <input id="deadlineInput" type="date">
+        <select id="priorityInput">
+          <option value="medium">優先度：中</option>
+          <option value="high">優先度：高</option>
+          <option value="low">優先度：低</option>
+        </select>
+        <select id="categoryInput">
+          <option value="study">勉強</option>
+          <option value="school">学校</option>
+          <option value="club">部活</option>
+          <option value="private">プライベート</option>
+          <option value="other">その他</option>
+        </select>
+        <input id="memoInput" placeholder="メモ（任意）">
+        <button id="addButton" class="primary">＋ 追加</button>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card"><span>残り</span><strong id="remainingCount">0</strong></div>
+      <div class="stat-card"><span>完了</span><strong id="completedCount">0</strong></div>
+      <div class="stat-card"><span>合計</span><strong id="totalCount">0</strong></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2>📊 進捗状況</h2>
+        <strong id="progressText">0%</strong>
+      </div>
+      <div class="progress-bar"><div id="progressFill"></div></div>
+    </section>
+
+    <section class="panel">
+      <h2>📋 ToDoリスト</h2>
+      <div class="filter-area">
+        <input id="searchInput" placeholder="🔍 ToDoを検索">
+        <select id="categoryFilter">
+          <option value="all">すべてのカテゴリ</option>
+          <option value="study">勉強</option>
+          <option value="school">学校</option>
+          <option value="club">部活</option>
+          <option value="private">プライベート</option>
+          <option value="other">その他</option>
+        </select>
+        <select id="priorityFilter">
+          <option value="all">すべての優先度</option>
+          <option value="high">高</option>
+          <option value="medium">中</option>
+          <option value="low">低</option>
+        </select>
+        <select id="sortSelect">
+          <option value="deadline">期限が近い順</option>
+          <option value="newest">新しい順</option>
+        </select>
+      </div>
+      <ul id="todoList"></ul>
+      <p id="emptyMessage" class="muted">まだToDoはありません。</p>
+    </section>
+
+    <section class="panel">
+      <h2>📅 カレンダー</h2>
+      <div class="calendar-header">
+        <button id="prevMonth">◀</button>
+        <h3 id="calendarTitle"></h3>
+        <button id="nextMonth">▶</button>
+      </div>
+      <div id="calendar"></div>
+    </section>
+
+    <section class="panel">
+      <h2>⏱ タイマー</h2>
+      <div class="timer-tabs">
+        <button id="stopwatchTab" class="active">ストップウォッチ</button>
+        <button id="countdownTab">カウントダウン</button>
+      </div>
+
+      <div id="stopwatchArea" class="timer-area">
+        <div id="stopwatchDisplay" class="timer-display">00:00:00</div>
+        <button id="startStopwatch" class="primary">スタート</button>
+        <button id="resetStopwatch">リセット</button>
+      </div>
+
+      <div id="countdownArea" class="timer-area" hidden>
+        <div class="countdown-input">
+          <input id="timerMinutes" type="number" min="0" max="999" value="5">
+          <span>分</span>
+          <input id="timerSeconds" type="number" min="0" max="59" value="0">
+          <span>秒</span>
+        </div>
+        <div id="countdownDisplay" class="timer-display">05:00</div>
+        <button id="startCountdown" class="primary">スタート</button>
+        <button id="resetCountdown">リセット</button>
+      </div>
+    </section>
+
+    <!-- 隠しゲーム。最初は表示されない -->
+    <section id="secretPanel" class="panel secret-panel" hidden>
+      <div class="secret-heading">
+        <span class="secret-symbol">✦</span>
+        <div>
+          <h2>SECRET GAMES</h2>
+          <p>シークレットゲームが解放された！</p>
+        </div>
+      </div>
+
+      <div class="game-menu">
+        <button data-game="ttt">⭕ ○×ゲーム</button>
+        <button data-game="number">🔢 数字当て</button>
+        <button data-game="memory">🧠 記憶ゲーム</button>
+        <button data-game="snake">🐍 スネーク</button>
+        <button data-game="rpg" class="rpg-button">⚔️ 勇者の冒険 RPG</button>
+      </div>
+
+      <div id="gameArea" hidden>
+        <div class="game-heading">
+          <h3 id="gameTitle"></h3>
+          <button id="closeGameButton">閉じる</button>
+        </div>
+        <div id="gameContent"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer><p>My To Do · Make today count.</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>

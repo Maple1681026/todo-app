@@ -1,0 +1,575 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: #2778c7;
+  --blue-dark: #15599e;
+  --blue-light: #eaf5ff;
+  --text: #263548;
+  --muted: #8190a3;
+  --border: #e4ebf2;
+  --bg: #f3f7fc;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Yu Gothic", sans-serif;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  color: var(--text);
+  padding: 10px 15px;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  border-color: #9cc8ef;
+  background: #f4faff;
+}
+
+input, select {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  color: var(--text);
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #2778c71a;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.header {
+  background: linear-gradient(120deg, #1769b0, #42a5e8);
+  color: white;
+  padding: 30px 20px;
+  box-shadow: 0 5px 20px #1769b033;
+}
+
+.header-inner {
+  max-width: 1050px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+
+.header p {
+  margin: 7px 0 0;
+  opacity: 0.9;
+}
+
+.header-icon {
+  font-size: 48px;
+  opacity: 0.8;
+}
+
+.container {
+  max-width: 1050px;
+  padding: 25px 18px 60px;
+  margin: auto;
+}
+
+.panel, .stat-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 18px #193b5d08;
+}
+
+.panel h2 {
+  margin: 0 0 18px;
+  font-size: 20px;
+}
+
+.todo-form {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1fr 1fr;
+  gap: 10px;
+}
+
+.todo-form input:nth-child(5) {
+  grid-column: span 3;
+}
+
+.primary {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+.primary:hover {
+  background: var(--blue-dark);
+  color: white;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  margin: 0;
+  text-align: center;
+  padding: 18px;
+}
+
+.stat-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 30px;
+  color: var(--blue);
+  margin-top: 5px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-heading h2 {
+  margin-bottom: 15px;
+}
+
+#progressText {
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.progress-bar {
+  height: 13px;
+  background: #eaf0f6;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#progressFill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2985d2, #69c4f5);
+  border-radius: 20px;
+  transition: width 0.3s;
+}
+
+.filter-area {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 15px;
+}
+
+#todoList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.todo-item.completed {
+  background: #f7fafc;
+  opacity: 0.7;
+}
+
+.todo-item.completed .todo-title {
+  text-decoration: line-through;
+}
+
+.todo-check {
+  width: 19px;
+  height: 19px;
+  margin-top: 4px;
+  accent-color: var(--blue);
+}
+
+.todo-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-title {
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.todo-meta {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.todo-memo {
+  font-size: 13px;
+  margin-top: 7px;
+  color: #62758a;
+}
+
+.todo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.todo-actions button {
+  padding: 7px 9px;
+  font-size: 12px;
+}
+
+.priority-high { color: #dc5555; }
+.priority-medium { color: #d58b27; }
+.priority-low { color: #3d9a77; }
+.overdue { border-left: 4px solid #e35e5e; }
+.due-today { border-left: 4px solid #e5a23c; }
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.calendar-header h3 {
+  margin: 0;
+}
+
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar-day {
+  min-height: 75px;
+  padding: 8px;
+  background: #f7faff;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.calendar-day.today {
+  outline: 2px solid var(--blue);
+}
+
+.calendar-day.has-task {
+  background: #e8f4ff;
+}
+
+.calendar-day small {
+  display: block;
+  color: var(--blue);
+  margin-top: 5px;
+}
+
+.calendar-weekday {
+  text-align: center;
+  padding: 8px 0;
+  font-weight: bold;
+  color: var(--muted);
+}
+
+.timer-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.timer-tabs .active {
+  background: var(--blue);
+  color: white;
+}
+
+.timer-area {
+  text-align: center;
+  padding: 10px;
+}
+
+.timer-display {
+  font-size: clamp(38px, 8vw, 58px);
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: var(--blue);
+  margin: 15px 0 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.countdown-input input {
+  width: 75px;
+  text-align: center;
+}
+
+.secret-panel {
+  border: 1px solid #b7a1ed;
+  background: linear-gradient(145deg, #fff, #f7f1ff);
+  animation: reveal 0.6s ease;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.secret-heading {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.secret-heading h2 {
+  margin: 0 0 5px;
+  color: #7250b4;
+  letter-spacing: 2px;
+}
+
+.secret-heading p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.secret-symbol {
+  font-size: 40px;
+  color: #9673db;
+}
+
+.game-menu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.game-menu button {
+  min-height: 58px;
+  font-weight: bold;
+}
+
+.game-menu .rpg-button {
+  background: linear-gradient(120deg, #314d7d, #8062bb);
+  color: white;
+  border: none;
+}
+
+.game-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 15px;
+}
+
+.game-heading h3 {
+  margin: 10px 0;
+}
+
+#gameContent {
+  padding: 8px 0;
+}
+
+.game-card {
+  background: #f5f8fc;
+  border-radius: 13px;
+  padding: 18px;
+  text-align: center;
+}
+
+.game-card button {
+  margin: 4px;
+}
+
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, 75px);
+  justify-content: center;
+  gap: 7px;
+  margin: 18px auto;
+}
+
+.ttt-cell {
+  height: 75px;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.memory-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(45px, 75px));
+  justify-content: center;
+  gap: 8px;
+  margin: 15px auto;
+}
+
+.memory-card {
+  height: 65px;
+  font-size: 24px;
+  background: #e8f1ff;
+}
+
+.number-display {
+  font-size: 36px;
+  font-weight: bold;
+  margin: 15px;
+  color: var(--blue);
+}
+
+#snakeCanvas, #rpgCanvas {
+  display: block;
+  max-width: 100%;
+  margin: 12px auto;
+  border-radius: 12px;
+  background: #172b35;
+  image-rendering: pixelated;
+}
+
+#rpgCanvas {
+  width: 100%;
+  max-width: 640px;
+  touch-action: none;
+}
+
+.rpg-layout {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 15px;
+}
+
+.rpg-info {
+  background: #f0f5fa;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 14px;
+}
+
+.rpg-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+  justify-content: center;
+  gap: 5px;
+  margin: 12px auto;
+}
+
+.rpg-controls button {
+  height: 42px;
+  padding: 5px;
+}
+
+.rpg-message {
+  background: #f0f5fa;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+  min-height: 45px;
+  font-size: 14px;
+}
+
+.battle-box {
+  background: #202b42;
+  color: white;
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+}
+
+.battle-box button {
+  margin: 5px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .todo-form, .filter-area {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .todo-form input:nth-child(5) {
+    grid-column: span 2;
+  }
+
+  .game-menu {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rpg-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-item {
+    flex-wrap: wrap;
+  }
+
+  .calendar-day {
+    min-height: 55px;
+    padding: 5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .todo-form, .filter-area {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-form input:nth-child(5) {
+    grid-column: auto;
+  }
+}
